@@ -84,17 +84,6 @@ export const apps = [
     tag: "MAIN CHARACTER",
   },
   {
-    id: "tracks",
-    name: "Tracks",
-    platform: ["iOS"],
-    icon: "🛤️",
-    color: "orange",
-    url: "https://apps.apple.com/app/tracks-live-caltrain-app/id6480351976",
-    description: "Another way to keep your Caltrain commute on track.",
-    note: "The naming budget went entirely into the app.",
-    tag: "ON BRAND",
-  },
-  {
     id: "delayta",
     name: "Delayta",
     platform: ["iOS"],

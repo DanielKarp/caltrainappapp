@@ -38,7 +38,7 @@ To inspect the deployment without uploading: `npm run build && npx cf deploy dis
 
 ## What actually works
 
-- Nine real Caltrain app links, with platform filters and text search.
+- Eight real Caltrain app links, with platform filters and text search.
 - Personal favorites saved in localStorage, with a favorites filter.
 - Random app discovery, mobile navigation, FAQ accordions, and extra slop mode.
 - App submissions open the questionnaire in `.github/ISSUE_TEMPLATE/submit-app.yml`.

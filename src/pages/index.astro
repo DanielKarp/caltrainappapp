@@ -6,7 +6,7 @@ import '../styles/global.css';
 const features = [
  [BrainCircuit, 'AI-powered. Allegedly.', 'Our proprietary rail-gorithm has considered every possibility and recommends looking at the list. The board is calling this a breakthrough.'],
  [Zap, 'Blazingly overengineered', 'We have optimized every part of your commute except the commute. Your waiting now comes with executive presence.'],
- [Link, 'Single source of more sources', 'Why open nine apps when you can open one website that tells you to open nine apps?'],
+ [Link, 'Single source of more sources', `Why open ${apps.length} apps when you can open one website that tells you to open ${apps.length} apps?`],
  [Diamond, 'Enterprise-grade vibes', 'Suitable for individuals, organizations, and three people in a fleece vest who keep saying “at scale.”  Your train has been escalated to leadership.'],
  [Leaf, '100% electric app tracking', 'Locally sourced apps. Free-range hyperlinks. Farm-to-platform innovation. Please return your empty synergies to the nearest recycling bin.'],
  [ShieldCheck, 'Zero trains operated', 'We own zero trains, manage zero tracks, and have appointed ourselves Head of Getting There. A remarkably capital-efficient delusion.'],
@@ -33,7 +33,7 @@ const faqs = [
 <head>
  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
  <title>CaltrainAppApp | The #1 AI-Powered Caltrain App App*</title>
- <meta name="description" content="The Caltrain app that tracks all the other Caltrain apps. Nine apps. One train line. Absolutely zero chill." />
+ <meta name="description" content={`The Caltrain app that tracks all the other Caltrain apps. ${apps.length} apps. One train line. Absolutely zero chill.`} />
  <meta name="theme-color" content="#13090e" />
  <meta property="og:title" content="CaltrainAppApp — All aboard the app economy." />
  <meta property="og:description" content="Somebody made another Caltrain app. We made an app about it. A deeply unnecessary, actually useful directory." />
