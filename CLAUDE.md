@@ -1,0 +1,47 @@
+# CLAUDE.md
+
+CaltrainAppApp is a satirical, single-page directory of real Caltrain apps, styled as an over-marketed AI SaaS product. It is a static Astro site deployed to Cloudflare Workers Static Assets. Live at https://caltrainappapp.com/.
+
+Read `PRODUCT.md` (product rules and voice) and `DESIGN.md` (art direction) before changing copy or styles. `.impeccable/surfaces/home.md` holds the home page's direction contract.
+
+## Inspiration
+
+This site is an adaptation of [FerryAppApp](https://www.ferryappapp.com/), a satirical directory of ferry apps. Look at ferryappapp.com for inspiration when adding sections, features, jokes or layout ideas. Borrow its premise, structure and SaaS-parody devices, then rewrite them for Caltrain in this site's own voice and red palette. Don't copy its app data, copy or assets verbatim. The submission form in `.github/ISSUE_TEMPLATE/submit-app.yml` follows FerryAppApp's five-question questionnaire. [Impeccable's slop catalog](https://impeccable.style/slop) is the second reference, for the "AI slop" visual tropes.
+
+## Commands
+
+Node.js 22.18+ is required.
+
+```sh
+npm ci            # install from the lockfile
+npm run dev       # dev server on 0.0.0.0:4321 (runs in the background; see below)
+npm run check     # astro check (TypeScript strict); must report 0 errors
+npm run build     # static build into dist/
+npm run preview   # serve dist/
+npm run deploy    # build, then `cf deploy dist` (needs Cloudflare auth)
+```
+
+`astro dev` starts the server in the background and returns. Manage it with `npx astro dev status`, `npx astro dev logs` and `npx astro dev stop`.
+
+There is no test suite or linter. Before committing, run `npm run check` and `npm run build`. To check a deploy without uploading anything, run `npm run build && npx cf deploy dist --dry-run`.
+
+## Layout
+
+- `src/pages/index.astro` is the whole site: one page. Features, FAQs, pricing tiers and stats live as arrays in its frontmatter or inline in the markup.
+- `src/data/apps.ts` lists the apps. Each entry has `id`, `name`, `platform` (`"iOS" | "Android" | "Web"`), `icon` (emoji), `color` (a CSS class: `red`, `pink`, `purple`, `orange`, `blue`, `green`), `url`, `description`, `note` and `tag`. App counts across the page come from `apps.length`, so don't hardcode them.
+- `src/data/community.ts` holds the Discord and removal-request links shared by the page and the client script.
+- `src/scripts/client.ts` is the only client-side code (plain TypeScript, no framework). It handles platform filters and search, favorites in `localStorage` (key `caltrain-favorites`), random app selection, the mobile menu, extra slop mode, the cookie banner, the app-name generator and the RailGPT parody chat with canned replies. It looks elements up by id and `data-*` attributes from `index.astro`, so keep the two in sync.
+- `src/styles/global.css` holds all styles. Design tokens are in `:root`.
+- `public/favicon.svg` and `assets/icon.svg` are the 🚆 icons.
+- `.github/ISSUE_TEMPLATE/submit-app.yml` is the app submission form that "Submit your app" links to.
+- `cloudflare.config.ts` configures the Worker (`cf` CLI). There is no Wrangler config, no server code and there are no secrets.
+
+## Rules
+
+- **App data must be real.** Listings, platforms and URLs are checked against official sites or App Store pages. When you add or change an app, verify it and update the "Listings checked" date in `index.astro` and the date in `README.md`. Only the `note` and `tag` fields are jokes.
+- **The satire must read as satire.** Metrics, testimonials, pricing and RailGPT replies are jokes. Never add live train predictions, real billing, accounts, tracking cookies or a real AI API. Keep the affiliation disclaimer: this is not an official Caltrain service.
+- **Public copy never mentions the stack** (Astro, Cloudflare, TypeScript and so on). The voice is cheerful absurdity: train puns and overconfident enterprise jargon.
+- **Visual style is deliberate "AI slop":** Caltrain red `#E31837` (deeper `#bd102b`), charcoal background, gradient text, glass panels, glow orbs, pill badges. Emoji are accents: keep the 🚆 brand mark and app icons; use Lucide line icons (`@lucide/astro`) for features and actions; don't use emoji as punctuation in navigation, metrics or prose.
+- **Accessibility stays intact:** keyboard focus, `prefers-reduced-motion`, responsive layouts, readable contrast. In the chat, insert text with `textContent`, never `innerHTML`.
+- Cloudflare Web Analytics loads only in production builds (`import.meta.env.PROD`). Its beacon token is a public identifier, not a secret.
+- The `ws` override in `package.json` pins a patched transitive dependency of the Cloudflare tooling. Keep it.
