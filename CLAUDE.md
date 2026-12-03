@@ -18,7 +18,7 @@ FerryAppApp's devices as of December 2026, for reference (purple/pink rather tha
 - An AI name generator ("Launch your own ferry app"), features that include a leaked LLM reply ("Sure! Here's a sixth feature card…"), and testimonials with unfilled placeholders (`{user.firstName}`, "Lorem ipsum… [INSERT GLOWING TESTIMONIAL HERE]").
 - Three $0 pricing tiers ("SSO (Sailing Sign-On)"), an FAQ, a footer version "v0.0.1-final-FINAL-2", a visible `{/* TODO: remove before launch */}`, a status link, a dark-mode toggle and an "Also Accept / Accept All" cookie banner.
 
-The fetch tools can't resolve ferryappapp.com from cloud sessions, but the HTTPS proxy can. The page is rendered by JavaScript, so load it in Playwright and read `document.body.innerText`.
+ferryappapp.com is rendered by JavaScript, so a plain HTTP fetch returns an empty shell; open it in a real browser to read it.
 
 ## Commands
 
@@ -40,7 +40,7 @@ There is no test suite or linter. Before committing, run `npm run check` and `np
 ## Layout
 
 - `src/pages/index.astro` is the whole site: one page. Features, FAQs, pricing tiers and stats live as arrays in its frontmatter or inline in the markup.
-- `src/data/apps.ts` lists the apps. Each entry has `id`, `name`, `platform` (`"iOS" | "Android" | "Web"`), `icon` (emoji), `color` (a CSS class: `red`, `pink`, `purple`, `orange`, `blue`, `green`), `url`, `description`, `note` and `tag`. Optional fields: `launched` (original App Store release month), `quote` (the app's own words, verbatim) `vibeCoded` (only when the developer says so) and `sameAs` (the id of another listing that is the same product: caltrain.live is Caltrain Companion, listed twice on purpose for the jokes). Spread these out; not every tile needs every detail. `retiredApps` feeds the "End of the line" section. App counts across the page come from `apps.length`, so don't hardcode them.
+- `src/data/apps.ts` lists the apps. Each entry has `id`, `name`, `platform` (`"iOS" | "Android" | "Web"`), `icon` (emoji), `color` (a CSS class: `red`, `pink`, `purple`, `orange`, `blue`, `green`), `url`, `description`, `note` and `tag`. Optional fields: `launched` (original App Store release month), `quote` (the app's own words, verbatim), `vibeCoded` (only when the developer says so) and `sameAs` (the id of another listing that is the same product: caltrain.live is Caltrain Companion, listed twice on purpose for the jokes). Spread these out; not every tile needs every detail. `retiredApps` feeds the "End of the line" section. App counts across the page come from `apps.length`, so don't hardcode them.
 - `src/data/community.ts` holds the Discord and removal-request links shared by the page and the client script.
 - `src/scripts/client.ts` is the only client-side code (plain TypeScript, no framework). It handles platform filters and search, favorites in `localStorage` (key `caltrain-favorites`), random app selection, the mobile menu, extra slop mode, the cookie banner, the app-name generator and the RailGPT parody chat with canned replies. It looks elements up by id and `data-*` attributes from `index.astro`, so keep the two in sync. The "This website" card (`#self-card`) sits in the app grid but is not an app: it is left out of counts and random picks, and shows only with no search and the All or Web filter.
 - `src/styles/global.css` holds all styles. Design tokens are in `:root`.
