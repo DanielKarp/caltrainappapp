@@ -1,7 +1,7 @@
 const $ = <T extends HTMLElement = HTMLElement>(selector: string) =>
   document.querySelector<T>(selector)!;
 const all = <T extends HTMLElement = HTMLElement>(selector: string) => [
-  ...document.querySelectorAll<T>(selector),
+...document.querySelectorAll<T>(selector),
 ];
 // Storage can be unavailable in private/restricted browser contexts.
 const read = (key: string) => {
@@ -103,7 +103,7 @@ $("#random-app").addEventListener("click", () => {
   const link = card.querySelector<HTMLAnchorElement>("h3 a")!;
   link.focus({ preventScroll: true });
   toast(
-    `The algorithm has chosen ${link.textContent?.trim()}. A tiny committee of imaginary conductors has reached a unanimous decision. 🚆`,
+    `The algorithm has chosen ${link.textContent?.trim()}. A tiny committee of imaginary conductors has reached a unanimous decision. `,
   );
 });
 const menuButton = $<HTMLButtonElement>(".mobile-menu");
@@ -196,10 +196,10 @@ document.addEventListener("keydown", (event) => {
 let replyIndex = 0;
 const replies = [
   "Great question. Have you tried downloading another Caltrain app? Our research suggests that is the entire economy.",
-  "I ran that through our proprietary rail-gorithm. The answer is: check the actual app. I bring prepared jokes and the confidence of a man blocking the train doors. 🧍",
+  "I ran that through our proprietary rail-gorithm. The answer is: check the actual app. I bring prepared jokes and the confidence of a man blocking the train doors. ",
   "Let’s circle back after the next station. For real schedules, visit caltrain.com or one of the apps above.",
-  "We are leveraging cross-platform commuter synergies to deliver unprecedented waiting. Our Head of Benches has called this a sit-down opportunity. 🪑",
-  "I asked the train to arrive sooner. It left me on read. We are now exploring a strategic partnership with patience. 🫠",
+  "We are leveraging cross-platform commuter synergies to deliver unprecedented waiting. Our Head of Benches has called this a sit-down opportunity. ",
+  "I asked the train to arrive sooner. It left me on read. We are now exploring a strategic partnership with patience. ",
 ];
 $("#chat-form").addEventListener("submit", (event) => {
   event.preventDefault();

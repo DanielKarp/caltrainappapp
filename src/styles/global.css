@@ -1796,3 +1796,36 @@ tr:last-child th {
     margin-left: 0;
   }
 }
+/* Enterprise-grade credibility, with enterprise-grade imaginary partners. */
+.ecosystem-strip {
+  text-align: center;
+  padding-top: 8px;
+  padding-bottom: 30px;
+}
+.ecosystem-strip > p { color: var(--muted); font-size: 11px; }
+.ecosystem-wordmarks {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 58px;
+  flex-wrap: wrap;
+  margin: 18px 0 10px;
+  color: #d6c9cb;
+  opacity: .7;
+}
+.ecosystem-wordmarks > span { font-size: 20px; font-weight: 800; letter-spacing: -.6px; }
+.ecosystem-wordmarks > span:nth-child(2) { font-weight: 500; letter-spacing: -1px; }
+.ecosystem-wordmarks > span:nth-child(3) { font-size: 16px; letter-spacing: 2px; }
+.ecosystem-wordmarks > span:last-child { font-style: italic; }
+.ecosystem-wordmarks span span { color: #a99397; font-weight: 400; }
+.ecosystem-strip > small { color: #99878b; font-size: 9px; }
+.avatars span { font-size: 9px; font-weight: 700; color: #f9e8eb; }
+.feature-icon { color: #ff9aa8; }
+.big-emoji { color: #ff8c9e; }
+.submit-emoji, .quote-avatar { color: #c9b4b9; }
+@media (max-width: 760px) {
+ .ecosystem-wordmarks { gap: 16px 30px; }
+ .ecosystem-wordmarks > span { font-size: 16px; }
+ .ecosystem-wordmarks > span:nth-child(3) { font-size: 13px; }
+ .ecosystem-strip > p { font-size: 10px; }
+}

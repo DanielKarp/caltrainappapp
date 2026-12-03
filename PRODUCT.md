@@ -20,4 +20,4 @@ Real app links, local favorites, search and platform filters. Marketing metrics,
 App listings verified against their websites or App Store pages on December 3, 2026. No verified testimonials, usage statistics or vibe-coding certifications.
 
 ## Public Copy
-Do not mention the implementation stack in visitor-facing copy. Keep the voice cheerfully absurd, with train puns, overconfident business nonsense and abundant emoji.
+Do not mention the implementation stack in visitor-facing copy. Keep the voice cheerfully absurd, with train puns, overconfident business nonsense. Emoji are accents rather than punctuation; the overall presentation should feel like an overmarketed SaaS product.
