@@ -21,3 +21,6 @@ App listings verified against their websites or App Store pages on December 3, 2
 
 ## Public Copy
 Do not mention the implementation stack in visitor-facing copy. Keep the voice cheerfully absurd, with train puns, overconfident business nonsense. Emoji are accents rather than punctuation; the overall presentation should feel like an overmarketed SaaS product.
+
+## Submissions and Analytics
+The GitHub issue template uses the five-question FerryAppApp questionnaire, including subreddit, vibe coding and unlikely differentiation. Production uses Cloudflare Web Analytics; development does not load the beacon.

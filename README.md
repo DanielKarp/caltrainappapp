@@ -39,10 +39,21 @@ To inspect the deployment without uploading: `npm run build && npx cf deploy dis
 - Nine real Caltrain app links, with platform filters and text search.
 - Personal favorites saved in localStorage, with a favorites filter.
 - Random app discovery, mobile navigation, FAQ accordions, and extra slop mode.
-- App submissions open a prefilled issue in this repository.
+- App submissions open the questionnaire in `.github/ISSUE_TEMPLATE/submit-app.md`.
 - Local app-concept generator and an explicitly canned parody assistant.
 - Keyboard focus, reduced-motion support, mobile layouts, and safe rendering of chat text.
 
-The marketing metrics, testimonial, and pricing are satire. No live transit predictions, billing, analytics, tracking cookies, or actual AI API are used. This project is independent of Caltrain and the listed apps. App descriptions and platform listings were checked against the linked official websites/App Store listings on December 3, 2026.
+The marketing metrics, testimonial, and pricing are satire. No live transit predictions, billing, tracking cookies, or actual AI API are used. This project is independent of Caltrain and the listed apps. App descriptions and platform listings were checked against the linked official websites/App Store listings on December 3, 2026.
 
 The `ws` override keeps the Cloudflare development tooling’s transitive WebSocket dependency on the patched 8.23+ release.
+
+## Analytics
+
+Cloudflare Web Analytics is enabled in production using its public beacon. Development builds omit it. It does not use tracking cookies.
+
+- Host: `caltrainappapp.quacksire.workers.dev`
+- Site tag: `af73fcf93c764331a254218cd98c0789`
+- View traffic and performance in the account’s Cloudflare Web Analytics dashboard.
+- Inspect configuration with `cf rum site-info get af73fcf93c764331a254218cd98c0789`.
+
+The beacon token in the HTML is a public site identifier, not an API credential. If a custom domain is added later, update the analytics site’s hostname to match.
