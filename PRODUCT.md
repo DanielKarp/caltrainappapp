@@ -27,3 +27,5 @@ The GitHub issue template uses the five-question FerryAppApp questionnaire, incl
 
 ## Community
 Link the Bay Area Transit Discord at https://discord.gg/dm64hvtFpk from the FAQ and RailGPT. Affiliation copy explains that this is an independent directory, not an official Caltrain service. RailGPT uses prepared replies, including direct answers for community, affiliation and vibe-coding questions.
+
+Removal FAQ and RailGPT use a joking “No” and direct listing disputes to a prefilled GitHub issue; community conversation remains on Discord.

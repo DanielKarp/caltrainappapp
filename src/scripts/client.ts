@@ -1,4 +1,4 @@
-import { discordUrl, discordLabel } from "../data/community";
+import { discordUrl, discordLabel, removalUrl, removalLabel } from "../data/community";
 
 const $ = <T extends HTMLElement = HTMLElement>(selector: string) =>
   document.querySelector<T>(selector)!;
@@ -215,12 +215,15 @@ const replies = [
   "Our north star is northbound. Our south star is a pivot the board is very excited about.",
   "You have reached the end of my prepared wisdom. A human conversation is available in the Bay Area Transit Discord. The humans have not been briefed on our synergies.",
 ];
-function chooseReply(text: string): { text: string; community: boolean } {
+function chooseReply(text: string): { text: string; community: boolean; removal?: boolean } {
   if (/affiliat|official|work for caltrain/i.test(text)) {
     return { text: "Not directly. We’re an independent app directory, not an official Caltrain service. My only formal position is Chief Prepared Response Officer.", community: true };
   }
-  if (/discord|community|talk|contact|feedback|support|remove|delist/i.test(text)) {
-    return { text: "You can talk with us in the Bay Area Transit Discord about apps, feedback, or removing a listing. Real people. Actual conversation. Extremely disruptive.", community: true };
+  if (/remov|delist|take.*off/i.test(text)) {
+    return { text: "No. Your app has been acquired by the ecosystem. To dispute this entirely imaginary acquisition, please open a GitHub issue. Management loves a ticket.", community: false, removal: true };
+  }
+  if (/discord|community|talk|contact|feedback|support/i.test(text)) {
+    return { text: "You can talk with us in the Bay Area Transit Discord about apps or feedback. Real people. Actual conversation. Extremely disruptive.", community: true };
   }
   if (/vibe.?cod/i.test(text)) {
     return { text: "The vibes were present at every stage of the process. Whether they performed useful work is currently under internal review.", community: true };
@@ -242,12 +245,12 @@ $("#chat-form").addEventListener("submit", (event) => {
     const p = document.createElement("p");
     p.className = className;
     p.textContent = content;
-    if (className === "bot-message" && reply.community) {
+    if (className === "bot-message" && (reply.community || reply.removal)) {
       const link = document.createElement("a");
-      link.href = discordUrl;
+      link.href = reply.removal ? removalUrl : discordUrl;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
-      link.textContent = discordLabel;
+      link.textContent = reply.removal ? removalLabel : discordLabel;
       p.append(document.createElement("br"), link);
     }
     log.appendChild(p);
