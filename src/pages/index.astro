@@ -1,8 +1,10 @@
 ---
-import { ArrowUpRight, ArrowRight, Search, Sparkles, GitBranch, Menu, X, Check, Shuffle, Send, Rocket, BrainCircuit, Zap, Link, Diamond, Leaf, ShieldCheck, Building, Ghost, MapPin } from '@lucide/astro';
+import { ArrowUpRight, ArrowRight, Search, Sparkles, X, Check, Shuffle, Send, Rocket, BrainCircuit, Zap, Link, Diamond, Leaf, ShieldCheck, Building, Ghost, MapPin, Crown } from '@lucide/astro';
+import Layout from '../layouts/Layout.astro';
+import SiteNav from '../components/SiteNav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import { apps, retiredApps } from '../data/apps';
 import { discordUrl, discordLabel, removalUrl, removalLabel } from '../data/community';
-import '../styles/global.css';
 // caltrain.live is Caltrain Companion; the honest count skips listings marked sameAs.
 const distinctApps = apps.filter((app) => !app.sameAs).length;
 const doubleDigits = apps.length >= 10 && distinctApps < 10;
@@ -38,24 +40,12 @@ const testimonials = [
  { quote: 'It did not make my train come sooner. Five stars.', name: 'undefined undefined', role: 'null at NaN' },
 ];
 ---
-<!doctype html>
-<html lang="en">
-<head>
- <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
- <title>CaltrainAppApp | The #1 AI-Powered Caltrain App App*</title>
- <meta name="description" content={`The Caltrain app that tracks all the other Caltrain apps. ${apps.length} apps. One train line. Absolutely zero chill.`} />
- <meta name="theme-color" content="#13090e" />
- <meta property="og:title" content="CaltrainAppApp — All aboard the app economy." />
- <meta property="og:description" content="Somebody made another Caltrain app. We made an app about it. A deeply unnecessary, actually useful directory." />
- <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
-</head>
-<body>
- <a class="skip-link" href="#main">Skip to content</a>
- <nav class="nav"><div class="nav-inner">
-  <a class="brand" href="#"><span class="brand-icon"><span aria-hidden="true">🚆</span></span>Caltrain<span class="brand-accent">AppApp</span><sup>BETA</sup></a>
-  <div class="nav-links" id="navigation"><a href="#registry">Platform</a><a href="#features">Solutions</a><a href="#pricing">Pricing</a><a href="#faq">Resources</a></div>
-  <div class="nav-actions"><button class="icon-button" id="slop-toggle" aria-label="Turn on extra slop" title="More slop"><Sparkles size={20}/></button><a class="button small" href="#submit">Submit your app <ArrowUpRight size={15}/></a><button class="icon-button mobile-menu" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false"><Menu size={22}/></button></div>
- </div></nav>
+<Layout
+ title="CaltrainAppApp | The #1 AI-Powered Caltrain App App*"
+ description={`The Caltrain app that tracks all the other Caltrain apps. ${apps.length} apps. One train line. Absolutely zero chill.`}
+ ogTitle="CaltrainAppApp — All aboard the app economy."
+ ogDescription="Somebody made another Caltrain app. We made an app about it. A deeply unnecessary, actually useful directory.">
+ <SiteNav home />
  <div class="announcement"><span class="live-dot"></span> Introducing App Discovery 2.0. Same apps. Stronger go-to-market strategy. <a href="#registry">Stay ahead of the curve <ArrowRight size={13}/></a></div>
  <main id="main">
  <header class="hero">
@@ -66,6 +56,7 @@ const testimonials = [
    <h1>Too many Caltrain apps.<br/><span class="gradient-text">One app to app<br class="mobile-break"/> them all.</span></h1>
    <p class="hero-description">Somebody makes a new Caltrain app every week.<br/>We made an app to keep track of the apps.<br class="desktop-break"/> <strong>Finally. Innovation that goes nowhere. Incredibly efficiently. </strong></p>
    <div class="hero-actions"><a class="button" href="#registry">Explore the platform <ArrowRight size={18}/></a><button class="button secondary" id="random-app"><Shuffle size={17}/> Find my next app</button></div>
+   <p class="hero-guarantee">No Clipper card required. No account required. Train sold separately.</p>
    <div class="social-proof"><div class="avatars" aria-hidden="true"><span>JD</span><span>SK</span><span>AI</span><span>VC</span></div><p><span class="stars">★★★★★</span><br/>Trusted by literally <strong>the person who made this.</strong></p></div>
    <p class="fine-print">*Ranked #1 by us. In a category we invented. Pre-revenue. Post-sanity.</p>
   </div>
@@ -79,8 +70,8 @@ const testimonials = [
  <div class="stats wrap">
   <div class="stat"><strong class="gradient-text">{apps.length}</strong><span> APPS. SAME TRAIN.</span><small>{distinctApps} if you stop counting Caltrain Companion twice</small></div>
   <div class="stat"><strong class="gradient-text">0</strong><span> TRAINS OPERATED</span><small>conductor-adjacent leadership </small></div>
-  <div class="stat"><strong class="gradient-text">∞</strong><span> UNLOCKED SYNERGIES</span><small>our synergy guy has a synergy guy </small></div>
-  <div class="stat"><strong class="gradient-text">99.9%</strong><span> VIBE UPTIME</span><small>the other 0.1% is personal </small></div>
+  <div class="stat"><strong class="gradient-text">{retiredApps.length}</strong><span> APPS OUT OF SERVICE</span><small><a href="#graveyard">gone, but still on the list</a></small></div>
+  <div class="stat"><strong class="gradient-text">99.9%</strong><span> VIBE UPTIME</span><small><a href="/status/">the other 0.1% is on the status page</a></small></div>
   <div class="stat"><strong class="gradient-text">$0</strong><span> VC FUNDING</span><small>financially pre-everything </small></div>
  </div>
  <section id="registry" class="section wrap">
@@ -93,6 +84,7 @@ const testimonials = [
    {app.launched && <p class="app-launched">In service since {app.launched}</p>}
    <p class="app-description">{app.description}</p><div class="platforms">{app.platform.map(platform=><span>{platform==='iOS'?'◉':platform==='Web'?'◎':'◈'} {platform}</span>)}</div>
    {app.vibeCoded && <span class="vibe-badge"><Sparkles size={11}/> Certified vibe-coded</span>}
+   <span class="fan-badge" hidden><Crown size={11}/> Fan favorite <span>(the fan is you)</span></span>
    <p class="app-note">“{app.note}”</p>
    {app.quote && <figure class="app-quote"><blockquote>“{app.quote}”</blockquote><figcaption>Their words, not ours</figcaption></figure>}
    <a class="app-link" href={app.url} target="_blank" rel="noopener noreferrer">Meet yet another app  <ArrowUpRight size={15}/></a>
@@ -108,7 +100,7 @@ const testimonials = [
    <p class="app-link self-link"><MapPin size={15}/> You are here</p>
   </article></div>
   <div id="empty-state" class="empty-state" hidden><span><Search size={32}/></span><h3>No apps at this station.</h3><p>Try a different search or platform.</p><button class="button secondary" id="clear-filters">Show all apps</button></div>
-  <p class="registry-note">Listings checked December 3, 2026 · Platforms shown are verified listings, not an exhaustive compatibility audit. In-service dates are original App Store release dates.<br/>▲ Favorites stay in your browser. Like your 47 open tabs, but intentional.</p>
+  <p class="registry-note">▲ Favorites stay in your browser. Like your 47 open tabs, but intentional.</p>
   <div class="submit-strip"><span class="submit-emoji"><Rocket size={28}/></span><div><h3>Made another one? Nature is healing. </h3><p>Somewhere, a timetable just became a founder. Put a little jacket on it and send it our way.</p></div><a href="#submit" class="button secondary">Join the ecosystem  <ArrowRight size={16}/></a></div>
  </section>
  <section id="graveyard" class="section wrap graveyard"><div class="section-heading"><span class="eyebrow"><Ghost size={13}/> END OF THE LINE</span><h2>Out of service. <span class="gradient-text">Still on the list.</span></h2><p>Caltrain apps that stopped answering when the App Store knocked. If yours is back in service, tell us and we will couple it back on.</p></div>
@@ -125,11 +117,9 @@ const testimonials = [
  <section id="submit" class="section wrap"><div class="submit-cta"><span class="big-emoji" aria-hidden="true"><Rocket size={38}/></span><h2>The world needs <span class="gradient-text">your Caltrain app.</span></h2><p>Your inner founder saw a train schedule and whispered “what if me, though?”<br/>Submit your app. Join a movement that is currently standing still. </p><a class="button" href="https://github.com/bayareatransit/caltrainappapp/issues/new?template=submit-app.yml" target="_blank" rel="noopener noreferrer">Submit your app  <Rocket size={18}/></a><p class="fine-print">Opens a GitHub issue. Actual human review. Radical, we know.</p><details class="generator"><summary>Don’t have an app? Let’s fix that. </summary><div><p>Generate your next billion-dollar Caltrain app concept.</p><button class="button secondary" id="generate">Disrupt the Peninsula </button><output id="generated-name" aria-live="polite">Your startup era is one click and a fleece vest away. </output><small>Concept generator only. Please do not quit your job.</small></div></details></div></section>
  <section id="faq" class="section faq-section wrap"><div class="section-heading"><span class="eyebrow"> THOUGHT LEADERSHIP</span><h2>Frequently apped <span class="gradient-text">questions.</span></h2></div><div class="faq-list">{faqs.map(({question,answer,community,removal})=><details><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}{community && <><br/><a href={discordUrl} target="_blank" rel="noopener noreferrer">{discordLabel}</a></>}{removal && <><br/><a href={removalUrl} target="_blank" rel="noopener noreferrer">{removalLabel}</a></>}</p></details>)}</div></section>
  </main>
- <footer class="footer wrap"><a class="brand" href="#"><span class="brand-icon"><span aria-hidden="true">🚆</span></span>Caltrain<span class="brand-accent">AppApp</span></a><p>Powered by unearned confidence and a relentless commitment to having a platform.</p><div class="footer-links"><a href="https://www.ferryappapp.com/" target="_blank" rel="noopener noreferrer">Inspired by FerryAppApp <ArrowUpRight size={13}/></a><a href="https://www.caltrain.com/" target="_blank" rel="noopener noreferrer">Actual Caltrain information <ArrowUpRight size={13}/></a><a href="https://github.com/bayareatransit/caltrainappapp" target="_blank" rel="noopener noreferrer"><GitBranch size={14}/> Source code</a></div><small>© {new Date().getFullYear()} CaltrainAppApp. An independent, satirical directory. Not affiliated with Caltrain or the listed apps.<br/>No trains were made faster in the making of this website.</small><span class="footer-tag">PLEASE STAND BEHIND THE YELLOW LINE OF DISRUPTION.</span></footer>
+ <SiteFooter home />
  <aside class="cookie-banner" id="cookie-banner" aria-label="Cookie notice"><span aria-hidden="true">🍪</span><p>We use zero tracking cookies.<br/><strong>This banner has no job. Please be kind to it.</strong></p><button class="button secondary small" data-dismiss-cookie>Reject capitalism </button><button class="button small" data-dismiss-cookie>Accept the vibes </button></aside>
  <div class="assistant"><section id="chat-panel" hidden aria-label="RailGPT parody assistant"><header><span> RailGPT <small>PLUS PRO MAX</small></span><button class="icon-button" id="close-chat" aria-label="Close assistant"><X size={18}/></button></header><p class="chat-disclaimer">Parody bot · canned replies · no live train data</p><div id="chat-log" role="log" aria-live="polite"><p class="bot-message">Hey visionary! I’m RailGPT. I can’t make your train arrive, but I can absolutely circle back on that.<br/><a href={discordUrl} target="_blank" rel="noopener noreferrer">{discordLabel}</a></p></div><form id="chat-form"><label class="sr-only" for="chat-input">Message RailGPT</label><input id="chat-input" placeholder="Ask something rail-volutionary…" maxlength="500" required/><button type="submit" class="icon-button" aria-label="Send message"><Send size={18}/></button></form></section><button id="chat-toggle" class="chat-launcher" aria-controls="chat-panel" aria-expanded="false"><Sparkles size={24}/><span>Ask RailGPT </span><b>AI</b></button></div>
  <div class="toast" id="toast" role="status" hidden></div>
  <script src="../scripts/client.ts"></script>
- {import.meta.env.PROD && <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"4c398d9ad79c40e0b4aa02036ac4247a"}'></script>}
-</body>
-</html>
+</Layout>

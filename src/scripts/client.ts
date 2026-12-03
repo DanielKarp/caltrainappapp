@@ -64,6 +64,8 @@ function renderFavorites() {
     const selected = favorites.includes(button.dataset.vote!);
     button.setAttribute("aria-pressed", String(selected));
     button.querySelector(".vote-count")!.textContent = selected ? "1" : "0";
+    const badge = button.closest(".app-card")?.querySelector<HTMLElement>(".fan-badge");
+    if (badge) badge.hidden = !selected;
   });
 }
 all<HTMLButtonElement>("[data-vote]").forEach((button) =>
@@ -111,23 +113,6 @@ $("#random-app").addEventListener("click", () => {
     `The algorithm has chosen ${link.textContent?.trim()}. A tiny committee of imaginary conductors has reached a unanimous decision. `,
   );
 });
-const menuButton = $<HTMLButtonElement>(".mobile-menu");
-function closeMenu() {
-  $("#navigation").classList.remove("open");
-  menuButton.setAttribute("aria-expanded", "false");
-  menuButton.setAttribute("aria-label", "Open navigation");
-}
-menuButton.addEventListener("click", () => {
-  const open = $("#navigation").classList.toggle("open");
-  menuButton.setAttribute("aria-expanded", String(open));
-  menuButton.setAttribute(
-    "aria-label",
-    open ? "Close navigation" : "Open navigation",
-  );
-});
-all(".nav-links a").forEach((link) =>
-  link.addEventListener("click", closeMenu),
-);
 $("#slop-toggle").addEventListener("click", () => {
   const enabled = document.body.classList.toggle("extra-slop");
   $("#slop-toggle").setAttribute(
@@ -195,7 +180,6 @@ $("#close-chat").addEventListener("click", () => setChat(false));
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
     if (!panel.hidden) setChat(false);
-    closeMenu();
   }
 });
 let replyIndex = 0;
@@ -230,6 +214,9 @@ function chooseReply(text: string): { text: string; community: boolean; removal?
   }
   if (/companion|caltrain\s*\.?\s*live|\bdot\b|counted twice/i.test(text)) {
     return { text: "Caltrain Live has no dot. caltrain.live has a dot and is secretly Caltrain Companion, which we list twice. Our analysts call this growth. Our auditors call it something else.", community: false };
+  }
+  if (/status|outage|\bdown\b|uptime|incident/i.test(text)) {
+    return { text: "All systems are running on schedule*. *Schedule subject to change, interpretation and Giants games. The full status page is linked in the footer, next to our feelings.", community: false };
   }
   if (/vibe.?cod/i.test(text)) {
     return { text: "The vibes were present at every stage of the process. Whether they performed useful work is currently under internal review.", community: true };

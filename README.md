@@ -42,6 +42,7 @@ To inspect the deployment without uploading: `npm run build && npx cf deploy dis
 - Launch dates from Apple and a few quotes in the apps’ own words, plus an out-of-service list of apps that are gone from the App Store.
 - Personal favorites saved in localStorage, with a favorites filter.
 - Random app discovery, mobile navigation, FAQ accordions, and extra slop mode.
+- A satirical status page at `/status/` and a “This page is delayed” 404 page.
 - App submissions open the questionnaire in `.github/ISSUE_TEMPLATE/submit-app.yml`.
 - Local app-concept generator and an explicitly canned parody assistant.
 - Keyboard focus, reduced-motion support, mobile layouts, and safe rendering of chat text.

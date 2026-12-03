@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-CaltrainAppApp is a satirical, single-page directory of real Caltrain apps, styled as an over-marketed AI SaaS product. It is a static Astro site deployed to Cloudflare Workers Static Assets. Live at https://caltrainappapp.com/.
+CaltrainAppApp is a satirical directory of real Caltrain apps, styled as an over-marketed AI SaaS product. It is a static Astro site deployed to Cloudflare Workers Static Assets. Live at https://caltrainappapp.com/.
 
 Read `PRODUCT.md` (product rules and voice) and `DESIGN.md` (art direction) before changing copy or styles. `.impeccable/surfaces/home.md` holds the home page's direction contract.
 
@@ -39,10 +39,13 @@ There is no test suite or linter. Before committing, run `npm run check` and `np
 
 ## Layout
 
-- `src/pages/index.astro` is the whole site: one page. Features, FAQs, pricing tiers and stats live as arrays in its frontmatter or inline in the markup.
+- `src/pages/index.astro` is the home page, with the directory and almost all the content. Features, FAQs, testimonials, pricing tiers and stats live as arrays in its frontmatter or inline in the markup.
+- `src/pages/status.astro` is the satirical status page at `/status/`. Its components, maintenance notice and incidents live in `src/data/status.ts`, and the 90-day uptime bars are generated at build time from each component's `degraded` and `outage` rates, with a seeded random number generator so every build matches.
+- `src/pages/404.astro` is the "This page is delayed" page that Cloudflare serves for unknown paths (`notFoundHandling: "404-page"`).
+- `src/layouts/Layout.astro` holds the shared `<head>`, the skip link and the analytics beacon. `src/components/SiteNav.astro` and `SiteFooter.astro` are shared by every page; pass `home` on the home page so section links stay in-page anchors and the slop toggle appears.
 - `src/data/apps.ts` lists the apps. Each entry has `id`, `name`, `platform` (`"iOS" | "Android" | "Web"`), `icon` (emoji), `color` (a CSS class: `red`, `pink`, `purple`, `orange`, `blue`, `green`), `url`, `description`, `note` and `tag`. Optional fields: `launched` (original App Store release month), `quote` (the app's own words, verbatim), `vibeCoded` (only when the developer says so) and `sameAs` (the id of another listing that is the same product: caltrain.live is Caltrain Companion, listed twice on purpose for the jokes). Spread these out; not every tile needs every detail. `retiredApps` feeds the "End of the line" section. App counts across the page come from `apps.length`, so don't hardcode them.
 - `src/data/community.ts` holds the Discord and removal-request links shared by the page and the client script.
-- `src/scripts/client.ts` is the only client-side code (plain TypeScript, no framework). It handles platform filters and search, favorites in `localStorage` (key `caltrain-favorites`), random app selection, the mobile menu, extra slop mode, the cookie banner, the app-name generator and the RailGPT parody chat with canned replies. It looks elements up by id and `data-*` attributes from `index.astro`, so keep the two in sync. The "This website" card (`#self-card`) sits in the app grid but is not an app: it is left out of counts and random picks, and shows only with no search and the All or Web filter.
+- `src/scripts/client.ts` is the only client-side code (plain TypeScript, no framework). It handles platform filters and search, favorites in `localStorage` (key `caltrain-favorites`) and their "Fan favorite" badges, random app selection, extra slop mode, the cookie banner, the app-name generator and the RailGPT parody chat with canned replies. It looks elements up by id and `data-*` attributes from `index.astro`, so keep the two in sync. `src/scripts/nav.ts` runs the mobile menu on every page. The "This website" card (`#self-card`) sits in the app grid but is not an app: it is left out of counts and random picks, and shows only with no search and the All or Web filter.
 - `src/styles/global.css` holds all styles. Design tokens are in `:root`.
 - `public/favicon.svg` and `assets/icon.svg` are the 🚆 icons.
 - `.github/ISSUE_TEMPLATE/submit-app.yml` is the app submission form that "Submit your app" links to.
@@ -50,10 +53,10 @@ There is no test suite or linter. Before committing, run `npm run check` and `np
 
 ## Rules
 
-- **App facts must be real; descriptions are jokes.** Names, URLs, platforms, launch dates and quotes are checked against official sites or App Store pages. `description`, `note` and `tag` are comedy first, loosely based on what the app does; accuracy and usefulness are secondary. Keep them affectionate: don't claim a real app is broken or bad. Apple's lookup API (`itunes.apple.com/lookup?id=<id>&country=us`) gives release dates and shows whether an app is still listed. When you add or change an app, verify it and update the "Listings checked" date in `index.astro` and the date in `README.md`.
-- **The satire must read as satire.** Metrics, testimonials, pricing and RailGPT replies are jokes. Never add live train predictions, real billing, accounts, tracking cookies or a real AI API. Keep the affiliation disclaimer: this is not an official Caltrain service.
+- **App facts must be real; descriptions are jokes.** Names, URLs, platforms, launch dates and quotes are checked against official sites or App Store pages. `description`, `note` and `tag` are comedy first, loosely based on what the app does; accuracy and usefulness are secondary. Keep them affectionate: don't claim a real app is broken or bad. Apple's lookup API (`itunes.apple.com/lookup?id=<id>&country=us`) gives release dates and shows whether an app is still listed. When you add or change an app, verify it and update the date in `README.md`.
+- **The satire must read as satire.** Metrics, testimonials, pricing, the status page and RailGPT replies are jokes. Never add live train predictions, real billing, accounts, tracking cookies or a real AI API. Keep the affiliation disclaimer: this is not an official Caltrain service.
 - **Public copy never mentions the stack** (Astro, Cloudflare, TypeScript and so on). The voice is cheerful absurdity: train puns and overconfident enterprise jargon.
 - **Visual style is deliberate "AI slop":** Caltrain red `#E31837` (deeper `#bd102b`), charcoal background, gradient text, glass panels, glow orbs, pill badges. Emoji are accents: keep the 🚆 brand mark and app icons; use Lucide line icons (`@lucide/astro`) for features and actions; don't use emoji as punctuation in navigation, metrics or prose.
 - **Accessibility stays intact:** keyboard focus, `prefers-reduced-motion`, responsive layouts, readable contrast. In the chat, insert text with `textContent`, never `innerHTML`.
-- Cloudflare Web Analytics loads only in production builds (`import.meta.env.PROD`). Its beacon token is a public identifier, not a secret.
+- Cloudflare Web Analytics loads only in production builds (`import.meta.env.PROD`, in `Layout.astro`). Its beacon token is a public identifier, not a secret.
 - The `ws` override in `package.json` pins a patched transitive dependency of the Cloudflare tooling. Keep it.
