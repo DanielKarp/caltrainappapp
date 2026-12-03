@@ -228,6 +228,9 @@ function chooseReply(text: string): { text: string; community: boolean; removal?
   if (/discord|community|talk|contact|feedback|support/i.test(text)) {
     return { text: "You can talk with us in the Bay Area Transit Discord about apps or feedback. Real people. Actual conversation. Extremely disruptive.", community: true };
   }
+  if (/companion|caltrain\s*\.?\s*live|\bdot\b|counted twice/i.test(text)) {
+    return { text: "Caltrain Live has no dot. caltrain.live has a dot and is secretly Caltrain Companion, which we list twice. Our analysts call this growth. Our auditors call it something else.", community: false };
+  }
   if (/vibe.?cod/i.test(text)) {
     return { text: "The vibes were present at every stage of the process. Whether they performed useful work is currently under internal review.", community: true };
   }

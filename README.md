@@ -38,7 +38,7 @@ To inspect the deployment without uploading: `npm run build && npx cf deploy dis
 
 ## What actually works
 
-- Eight real Caltrain app links, with platform filters and text search.
+- Ten real Caltrain app links (nine, if you count Caltrain Companion once), with platform filters and text search.
 - Launch dates from Apple and a few quotes in the apps’ own words, plus an out-of-service list of apps that are gone from the App Store.
 - Personal favorites saved in localStorage, with a favorites filter.
 - Random app discovery, mobile navigation, FAQ accordions, and extra slop mode.
