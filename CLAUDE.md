@@ -8,6 +8,18 @@ Read `PRODUCT.md` (product rules and voice) and `DESIGN.md` (art direction) befo
 
 This site is an adaptation of [FerryAppApp](https://www.ferryappapp.com/), a satirical directory of ferry apps. Look at ferryappapp.com for inspiration when adding sections, features, jokes or layout ideas. Borrow its premise, structure and SaaS-parody devices, then rewrite them for Caltrain in this site's own voice and red palette. Don't copy its app data, copy or assets verbatim. The submission form in `.github/ISSUE_TEMPLATE/submit-app.yml` follows FerryAppApp's five-question questionnaire. [Impeccable's slop catalog](https://impeccable.style/slop) is the second reference, for the "AI slop" visual tropes.
 
+FerryAppApp's devices as of December 2026, for reference (purple/pink rather than red):
+
+- Hero: "The ferry app for keeping track of ferry apps", with "No credit card required. No account required. No ferry required."
+- Stat tiles: apps tracked, days since a new app, apps lost at sea, 0 ferries operated, "NaN%" on-time performance.
+- Registry cards: an "Est. <month year>" launch date, a heart vote count, a joke one-liner, the app's own tagline quoted under "IN THEIR OWN WORDS", a "CERTIFIED VIBE-CODED" badge, a "FAN FAVORITE" crown, and a "This Website: you are here 📍" card for itself.
+- "Davy Jones' Locker": dead apps, each with R.I.P., a quip and "lost at sea since <date>".
+- A comparison table with absurd columns ("Makes the boat come sooner"), concluding "they are all ferry apps. One of them has boats."
+- An AI name generator ("Launch your own ferry app"), features that include a leaked LLM reply ("Sure! Here's a sixth feature card…"), and testimonials with unfilled placeholders (`{user.firstName}`, "Lorem ipsum… [INSERT GLOWING TESTIMONIAL HERE]").
+- Three $0 pricing tiers ("SSO (Sailing Sign-On)"), an FAQ, a footer version "v0.0.1-final-FINAL-2", a visible `{/* TODO: remove before launch */}`, a status link, a dark-mode toggle and an "Also Accept / Accept All" cookie banner.
+
+The fetch tools can't resolve ferryappapp.com from cloud sessions, but the HTTPS proxy can. The page is rendered by JavaScript, so load it in Playwright and read `document.body.innerText`.
+
 ## Commands
 
 Node.js 22.18+ is required.
