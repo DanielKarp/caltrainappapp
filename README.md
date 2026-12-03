@@ -4,6 +4,8 @@
 
 A deliberately overcooked, red, gradient-soaked Caltrain app directory inspired by [FerryAppApp](https://www.ferryappapp.com/) and [Impeccable’s slop catalog](https://impeccable.style/slop). Built in Astro.
 
+Spawned by [this comment](https://discord.com/channels/1037174936046944297/1242291833745444874/1578113943069524029) in the [Bay Area Transit Discord](https://discord.gg/bayareatranst).
+
 **Live:** https://caltrainappapp.quacksire.workers.dev
 
 ## Run locally
