@@ -40,9 +40,9 @@ There is no test suite or linter. Before committing, run `npm run check` and `np
 ## Layout
 
 - `src/pages/index.astro` is the whole site: one page. Features, FAQs, pricing tiers and stats live as arrays in its frontmatter or inline in the markup.
-- `src/data/apps.ts` lists the apps. Each entry has `id`, `name`, `platform` (`"iOS" | "Android" | "Web"`), `icon` (emoji), `color` (a CSS class: `red`, `pink`, `purple`, `orange`, `blue`, `green`), `url`, `description`, `note` and `tag`. App counts across the page come from `apps.length`, so don't hardcode them.
+- `src/data/apps.ts` lists the apps. Each entry has `id`, `name`, `platform` (`"iOS" | "Android" | "Web"`), `icon` (emoji), `color` (a CSS class: `red`, `pink`, `purple`, `orange`, `blue`, `green`), `url`, `description`, `note` and `tag`. Optional fields: `launched` (original App Store release month), `quote` (the app's own words, verbatim) and `vibeCoded` (only when the developer says so). Spread these out; not every tile needs every detail. `retiredApps` feeds the "End of the line" section. App counts across the page come from `apps.length`, so don't hardcode them.
 - `src/data/community.ts` holds the Discord and removal-request links shared by the page and the client script.
-- `src/scripts/client.ts` is the only client-side code (plain TypeScript, no framework). It handles platform filters and search, favorites in `localStorage` (key `caltrain-favorites`), random app selection, the mobile menu, extra slop mode, the cookie banner, the app-name generator and the RailGPT parody chat with canned replies. It looks elements up by id and `data-*` attributes from `index.astro`, so keep the two in sync.
+- `src/scripts/client.ts` is the only client-side code (plain TypeScript, no framework). It handles platform filters and search, favorites in `localStorage` (key `caltrain-favorites`), random app selection, the mobile menu, extra slop mode, the cookie banner, the app-name generator and the RailGPT parody chat with canned replies. It looks elements up by id and `data-*` attributes from `index.astro`, so keep the two in sync. The "This website" card (`#self-card`) sits in the app grid but is not an app: it is left out of counts and random picks, and shows only with no search and the All or Web filter.
 - `src/styles/global.css` holds all styles. Design tokens are in `:root`.
 - `public/favicon.svg` and `assets/icon.svg` are the 🚆 icons.
 - `.github/ISSUE_TEMPLATE/submit-app.yml` is the app submission form that "Submit your app" links to.
@@ -50,7 +50,7 @@ There is no test suite or linter. Before committing, run `npm run check` and `np
 
 ## Rules
 
-- **App data must be real.** Listings, platforms and URLs are checked against official sites or App Store pages. When you add or change an app, verify it and update the "Listings checked" date in `index.astro` and the date in `README.md`. Only the `note` and `tag` fields are jokes.
+- **App data must be real.** Listings, platforms and URLs are checked against official sites or App Store pages. Apple's lookup API (`itunes.apple.com/lookup?id=<id>&country=us`) gives release dates and shows whether an app is still listed. When you add or change an app, verify it and update the "Listings checked" date in `index.astro` and the date in `README.md`. Only the `note` and `tag` fields are jokes.
 - **The satire must read as satire.** Metrics, testimonials, pricing and RailGPT replies are jokes. Never add live train predictions, real billing, accounts, tracking cookies or a real AI API. Keep the affiliation disclaimer: this is not an official Caltrain service.
 - **Public copy never mentions the stack** (Astro, Cloudflare, TypeScript and so on). The voice is cheerful absurdity: train puns and overconfident enterprise jargon.
 - **Visual style is deliberate "AI slop":** Caltrain red `#E31837` (deeper `#bd102b`), charcoal background, gradient text, glass panels, glow orbs, pill badges. Emoji are accents: keep the 🚆 brand mark and app icons; use Lucide line icons (`@lucide/astro`) for features and actions; don't use emoji as punctuation in navigation, metrics or prose.

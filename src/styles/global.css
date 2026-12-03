@@ -1836,3 +1836,174 @@ tr:last-child th {
   text-underline-offset: 3px;
 }
 .faq-list p a:hover, .bot-message a:hover { color: #fff; }
+
+/* Registry receipts: launch dates, their own words, and self-reported vibes. */
+.app-launched {
+  margin-top: 5px;
+  font-size: 9px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #a08589;
+}
+.vibe-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  margin: -4px 0 15px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid #ff546555;
+  background: linear-gradient(110deg, #e3183730, #bd102b14);
+  color: #ffc2c9;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  box-shadow: 0 0 18px #e3183722;
+}
+.app-quote {
+  margin: 10px 0 0;
+  padding: 2px 0 2px 11px;
+  border-left: 2px solid var(--red);
+}
+.app-quote blockquote {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.7;
+  color: #ecd6d9;
+}
+.app-quote figcaption {
+  margin-top: 3px;
+  font-size: 8px;
+  font-weight: 650;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #a7868b;
+}
+.self-card {
+  border-style: dashed;
+  border-color: #ff546555;
+  background:
+    radial-gradient(circle at 85% 0%, #e3183726, transparent 60%),
+    linear-gradient(130deg, #ffffff07, #ffffff02);
+}
+.self-card .app-icon {
+  background: var(--red);
+  border-color: transparent;
+}
+.self-card h3 {
+  color: #fff3f4;
+}
+.self-link {
+  justify-content: flex-start;
+  gap: 6px;
+  margin-bottom: 0;
+}
+
+/* End of the line: apps that are out of service for good. */
+.graveyard {
+  padding-top: 20px;
+}
+.grave-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+}
+.grave-card {
+  position: relative;
+  padding: 23px;
+  border: 1px dashed #ffffff1f;
+  border-radius: 14px;
+  background: repeating-linear-gradient(135deg, #ffffff03 0 10px, transparent 10px 20px);
+  color: #9d8a8d;
+}
+.grave-stamp {
+  display: inline-block;
+  padding: 3px 8px;
+  border: 1.5px solid #e3183799;
+  border-radius: 4px;
+  color: #ff7b8b;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  rotate: -3deg;
+}
+.grave-card h3 {
+  margin: 14px 0 0;
+  font-size: 18px;
+  letter-spacing: -0.4px;
+  color: #cbbabd;
+  text-decoration: line-through;
+  text-decoration-color: #e3183799;
+  text-decoration-thickness: 2px;
+}
+.grave-quip {
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.8;
+  font-style: italic;
+  color: #b29ea0;
+}
+.grave-status {
+  margin: 14px 0 0;
+  font-size: 9px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #8f7b7e;
+}
+
+/* Testimonials, straight from the template. */
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+  margin-top: 17px;
+}
+.testimonial {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 23px;
+  border: 1px solid #ffffff14;
+  border-radius: 14px;
+  background: linear-gradient(130deg, #ffffff07, #ffffff02);
+}
+.testimonial blockquote {
+  margin: 12px 0 18px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #ead0d3;
+}
+.testimonial figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  letter-spacing: 0;
+}
+.testimonial figcaption strong {
+  color: #ff9eac;
+  font-weight: 600;
+}
+.testimonial figcaption span {
+  color: #95807f;
+}
+@media (max-width: 1000px) {
+  .grave-grid,
+  .testimonial-grid {
+    gap: 12px;
+  }
+  .grave-card,
+  .testimonial {
+    padding: 17px;
+  }
+}
+@media (max-width: 760px) {
+  .grave-grid,
+  .testimonial-grid {
+    grid-template-columns: 1fr;
+  }
+}

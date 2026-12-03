@@ -38,7 +38,9 @@ try {
 } catch {
   /* Recover malformed storage. */
 }
-const cards = all<HTMLElement>(".app-card");
+const cards = all<HTMLElement>(".app-card:not(.self-card)");
+// "This website" is not an app: it only shows with no search and the All or Web filter.
+const selfCard = $("#self-card");
 let platform = "all";
 function filterApps() {
   const query = $<HTMLInputElement>("#search").value.trim().toLowerCase();
@@ -52,6 +54,7 @@ function filterApps() {
     card.hidden = !matchesPlatform || !card.dataset.name!.includes(query);
     if (!card.hidden) visible++;
   });
+  selfCard.hidden = query !== "" || (platform !== "all" && platform !== "Web");
   $("#results-count").textContent =
     `${visible} ${visible === 1 ? "app" : "apps"} on the platform. The train platform.`;
   $("#empty-state").hidden = visible > 0;
