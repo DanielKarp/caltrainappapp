@@ -46,7 +46,7 @@ To inspect the deployment without uploading: `npm run build && npx cf deploy dis
 - Local app-concept generator and an explicitly canned parody assistant.
 - Keyboard focus, reduced-motion support, mobile layouts, and safe rendering of chat text.
 
-The marketing metrics, testimonial, and pricing are satire. No live transit predictions, billing, tracking cookies, or actual AI API are used. This project is independent of Caltrain and the listed apps. App descriptions, platform listings, launch dates, quotes and retired apps were checked against the linked official websites, App Store listings and Apple’s lookup API on December 3, 2026.
+The marketing metrics, testimonial, and pricing are satire. No live transit predictions, billing, tracking cookies, or actual AI API are used. This project is independent of Caltrain and the listed apps. App descriptions are jokes. Platform listings, launch dates, quotes and retired apps were checked against the linked official websites, App Store listings and Apple’s lookup API on December 3, 2026.
 
 The `ws` override keeps the Cloudflare development tooling’s transitive WebSocket dependency on the patched 8.23+ release.
 
