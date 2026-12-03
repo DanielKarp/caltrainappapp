@@ -1,0 +1,54 @@
+name: Submit a Caltrain app
+description: Another Caltrain app has entered the chat. Tell us about yours.
+title: "[App submission]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Welcome to the ecosystem.
+
+        You made another Caltrain app. We made a form about it. This is how platforms happen.
+
+        For general conversation, join the [Bay Area Transit Discord](https://discord.gg/dm64hvtFpk).
+
+  - type: textarea
+    id: app-name
+    attributes:
+      label: "Name of app:"
+      placeholder: The next big thing in checking when the train comes.
+    validations:
+      required: true
+
+  - type: textarea
+    id: app-link
+    attributes:
+      label: "Link:"
+      description: Website or app store link. Multiple links are welcome.
+      placeholder: https://
+    validations:
+      required: true
+
+  - type: textarea
+    id: subreddit
+    attributes:
+      label: "Which subreddit I posted it to:"
+      placeholder: r/caltrain, r/bayarea, or "the launch strategy is still in development."
+    validations:
+      required: false
+
+  - type: textarea
+    id: vibe-coded
+    attributes:
+      label: "Was it vibe coded? (yes / no (of course it was) / define vibe coded (obviously, yes)):"
+      placeholder: Please select your preferred interpretation of yes.
+    validations:
+      required: true
+
+  - type: textarea
+    id: differentiation
+    attributes:
+      label: "What makes mine different (optional, unlikely):"
+      description: This is your moment. The stakeholders are listening.
+      placeholder: It shows the same train, but with a significantly stronger personal brand.
+    validations:
+      required: false
