@@ -1829,3 +1829,10 @@ tr:last-child th {
  .ecosystem-wordmarks > span:nth-child(3) { font-size: 13px; }
  .ecosystem-strip > p { font-size: 10px; }
 }
+
+.faq-list p a, .bot-message a {
+  color: #ff9eac;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.faq-list p a:hover, .bot-message a:hover { color: #fff; }

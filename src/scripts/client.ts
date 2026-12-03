@@ -1,3 +1,5 @@
+import { discordUrl, discordLabel } from "../data/community";
+
 const $ = <T extends HTMLElement = HTMLElement>(selector: string) =>
   document.querySelector<T>(selector)!;
 const all = <T extends HTMLElement = HTMLElement>(selector: string) => [
@@ -196,24 +198,58 @@ document.addEventListener("keydown", (event) => {
 let replyIndex = 0;
 const replies = [
   "Great question. Have you tried downloading another Caltrain app? Our research suggests that is the entire economy.",
-  "I ran that through our proprietary rail-gorithm. The answer is: check the actual app. I bring prepared jokes and the confidence of a man blocking the train doors. ",
+  "I ran that through our proprietary rail-gorithm. The answer is: check the actual app. I bring prepared jokes and the confidence of a man blocking the train doors.",
   "Let’s circle back after the next station. For real schedules, visit caltrain.com or one of the apps above.",
-  "We are leveraging cross-platform commuter synergies to deliver unprecedented waiting. Our Head of Benches has called this a sit-down opportunity. ",
-  "I asked the train to arrive sooner. It left me on read. We are now exploring a strategic partnership with patience. ",
+  "We are leveraging cross-platform commuter synergies to deliver unprecedented waiting. Our Head of Benches has called this a sit-down opportunity.",
+  "I asked the train to arrive sooner. It left me on read. We are now exploring a strategic partnership with patience.",
+  "Your commute has been escalated to the executive waiting room. It is the same bench, but someone has added a mission statement.",
+  "Our product roadmap contains one line. Unfortunately, so does the railway. We are calling this strategic alignment.",
+  "Please stand behind the yellow line of disruption. A thought leader is approaching the platform.",
+  "We have achieved product-market fit with people who are currently standing somewhere they would rather not be.",
+  "The next big thing in transit is apparently a slightly different rectangle showing the same train. We remain bullish.",
+  "We cannot optimize the train. We can optimize how many times you check whether it is coming.",
+  "Your feedback is incredibly valuable. We have placed it in a premium folder called Actionable Learnings.",
+  "Every app on the list is someone's answer to “surely I can make a better Caltrain app.” This website is our answer to all of them.",
+  "We are pre-revenue, post-patience, and actively seeking a strategic snack partner.",
+  "A delayed train is just an extended networking opportunity with people avoiding eye contact.",
+  "Our north star is northbound. Our south star is a pivot the board is very excited about.",
+  "You have reached the end of my prepared wisdom. A human conversation is available in the Bay Area Transit Discord. The humans have not been briefed on our synergies.",
 ];
+function chooseReply(text: string): { text: string; community: boolean } {
+  if (/affiliat|official|work for caltrain/i.test(text)) {
+    return { text: "Not directly. We’re an independent app directory, not an official Caltrain service. My only formal position is Chief Prepared Response Officer.", community: true };
+  }
+  if (/discord|community|talk|contact|feedback|support|remove|delist/i.test(text)) {
+    return { text: "You can talk with us in the Bay Area Transit Discord about apps, feedback, or removing a listing. Real people. Actual conversation. Extremely disruptive.", community: true };
+  }
+  if (/vibe.?cod/i.test(text)) {
+    return { text: "The vibes were present at every stage of the process. Whether they performed useful work is currently under internal review.", community: true };
+  }
+  const index = replyIndex++ % replies.length;
+  return { text: replies[index], community: index === replies.length - 1 };
+}
 $("#chat-form").addEventListener("submit", (event) => {
   event.preventDefault();
   const input = $<HTMLInputElement>("#chat-input");
   const text = input.value.trim();
   if (!text) return;
   const log = $("#chat-log");
+  const reply = chooseReply(text);
   for (const [content, className] of [
     [text, "user-message"],
-    [replies[replyIndex++ % replies.length], "bot-message"],
+    [reply.text, "bot-message"],
   ]) {
     const p = document.createElement("p");
     p.className = className;
     p.textContent = content;
+    if (className === "bot-message" && reply.community) {
+      const link = document.createElement("a");
+      link.href = discordUrl;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = discordLabel;
+      p.append(document.createElement("br"), link);
+    }
     log.appendChild(p);
   }
   input.value = "";
