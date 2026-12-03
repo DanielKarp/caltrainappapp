@@ -6,7 +6,7 @@ A deliberately overcooked, red, gradient-soaked Caltrain app directory inspired 
 
 Spawned by [this comment](https://discord.com/channels/1037174936046944297/1242291833745444874/1578113943069524029) in the [Bay Area Transit Discord](https://discord.gg/bayareatranst).
 
-**Live:** https://caltrainappapp.quacksire.workers.dev
+**Live:** https://caltrainappapp.com/
 
 ## Run locally
 
@@ -53,9 +53,9 @@ The `ws` override keeps the Cloudflare development tooling’s transitive WebSoc
 
 Cloudflare Web Analytics is enabled in production using its public beacon. Development builds omit it. It does not use tracking cookies.
 
-- Host: `caltrainappapp.quacksire.workers.dev`
+- Host: `caltrainappapp.com`
 - Site tag: `af73fcf93c764331a254218cd98c0789`
 - View traffic and performance in the account’s Cloudflare Web Analytics dashboard.
 - Inspect configuration with `cf rum site-info get af73fcf93c764331a254218cd98c0789`.
 
-The beacon token in the HTML is a public site identifier, not an API credential. If a custom domain is added later, update the analytics site’s hostname to match.
+The beacon token in the HTML is a public site identifier, not an API credential. The analytics site is configured for the production domain, `caltrainappapp.com`.
