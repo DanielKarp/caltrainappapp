@@ -30,7 +30,7 @@ function toast(message: string) {
 }
 let favorites: string[] = [];
 try {
-  const saved: unknown = JSON.parse(read("caltrian-favorites") || "[]");
+  const saved: unknown = JSON.parse(read("caltrain-favorites") || "[]");
   if (Array.isArray(saved))
     favorites = saved.filter((id): id is string => typeof id === "string");
 } catch {
@@ -67,7 +67,7 @@ all<HTMLButtonElement>("[data-vote]").forEach((button) =>
     favorites = favorites.includes(id)
       ? favorites.filter((value) => value !== id)
       : [...favorites, id];
-    write("caltrian-favorites", JSON.stringify(favorites));
+    write("caltrain-favorites", JSON.stringify(favorites));
     renderFavorites();
     filterApps();
   }),
@@ -153,11 +153,11 @@ all<HTMLButtonElement>("[data-plan]").forEach((button) =>
   ),
 );
 const cookie = $("#cookie-banner");
-if (read("caltrian-cookie-dismissed")) cookie.hidden = true;
+if (read("caltrain-cookie-dismissed")) cookie.hidden = true;
 all("[data-dismiss-cookie]").forEach((button) =>
   button.addEventListener("click", () => {
     cookie.hidden = true;
-    write("caltrian-cookie-dismissed", "yes");
+    write("caltrain-cookie-dismissed", "yes");
   }),
 );
 const concepts = [

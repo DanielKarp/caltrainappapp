@@ -1,10 +1,10 @@
-<img src="public/favicon.svg" width="64" height="64" alt="CaltrianAppApp train icon">
+<img src="public/favicon.svg" width="64" height="64" alt="CaltrainAppApp train icon">
 
-# CaltrianAppApp
+# CaltrainAppApp
 
-A deliberately overcooked, red, gradient-soaked Caltrain app directory inspired by [FerryAppApp](https://www.ferryappapp.com/) and [Impeccable’s slop catalog](https://impeccable.style/slop). Built in Astro. The public name preserves the requested “caltrian” spelling; this repository is `caltrainappapp`.
+A deliberately overcooked, red, gradient-soaked Caltrain app directory inspired by [FerryAppApp](https://www.ferryappapp.com/) and [Impeccable’s slop catalog](https://impeccable.style/slop). Built in Astro.
 
-**Live:** https://caltrianappapp.quacksire.workers.dev
+**Live:** https://caltrainappapp.quacksire.workers.dev
 
 ## Run locally
 

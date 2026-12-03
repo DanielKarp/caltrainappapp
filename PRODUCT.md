@@ -1,4 +1,4 @@
-# CaltrianAppApp
+# CaltrainAppApp
 <!-- impeccable:product-schema 1 -->
 
 ## Platform
@@ -11,7 +11,7 @@ Astro, deployed as static assets to Cloudflare Workers using cf.
 A comedic directory of Caltrain apps, adapted from ferryappapp.com at the user's request. Visitors browse actual apps, filter by platform, and open their listings.
 
 ## Brand Commitments
-The user requested the name caltrianappapp, a red palette, and maximal intentional AI design slop inspired by Impeccable's slop gallery. The repository spelling is caltrainappapp; the public brand preserves the requested caltrian spelling.
+The name is CaltrainAppApp, with source hosted at github.com/bayareatransit/caltrainappapp. The user requested a red palette and maximal intentional AI design slop inspired by Impeccable's slop gallery.
 
 ## Capabilities and Constraints
 Real app links, local favorites, search and platform filters. Marketing metrics, assistant responses and pricing are clearly satirical. No live train predictions, paid subscriptions, accounts or affiliation with Caltrain. The original reference supplies the directory premise and satirical SaaS structure, not app data.
