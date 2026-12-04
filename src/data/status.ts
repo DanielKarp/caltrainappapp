@@ -1,6 +1,6 @@
 // Everything on /status/ is a joke. Uptime bars are generated at build time
 // from these rates, seeded by the component name, so every build matches.
-export type Health = "operational" | "degraded" | "outage" | "elsewhere";
+export type Health = "operational" | "degraded" | "outage" | "elsewhere" | "promised";
 
 export type Component = {
   name: string;
@@ -78,9 +78,8 @@ export const components: Component[] = [
   },
   {
     name: "Quiet Car",
-    quip: "Silent. Please lower your voice while reading this.",
-    status: "operational",
-    degraded: 0.01,
+    quip: "All quiet on the quiet car front, because there is no quiet car. Promised for years, it has achieved perfect silence by never shipping.",
+    status: "promised",
   },
   {
     name: "Clipper Tap",
@@ -101,6 +100,12 @@ export const maintenance = {
 };
 
 export const incidents = [
+  {
+    date: "Dec 4, 2026",
+    title: "Quiet car still coming soon",
+    body: "A rider asked when the quiet car would arrive. The answer was “soon,” as it has been for years. The request has been moved to the backlog, the quietest car we have. Please keep your voice down; the project is sleeping.",
+    resolution: "Still promised",
+  },
   {
     date: "Dec 3, 2026",
     title: "Caltrain Companion detected twice",

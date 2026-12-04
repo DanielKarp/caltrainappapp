@@ -11,8 +11,9 @@ const labels: Record<Health, string> = {
  degraded: 'Degraded',
  outage: 'Major outage',
  elsewhere: 'Not our department',
+ promised: 'Coming soon',
 };
-const today: Record<Health, string> = { operational: 'ok', degraded: 'degraded', outage: 'outage', elsewhere: 'none' };
+const today: Record<Health, string> = { operational: 'ok', degraded: 'degraded', outage: 'outage', elsewhere: 'none', promised: 'promised' };
 
 // Small seeded PRNG so the fake history is the same on every build.
 function seeded(text: string) {
@@ -32,12 +33,16 @@ const rows = components.map((component) => {
  const degraded = component.degraded ?? 0;
  const days = Array.from({ length: DAYS }, (_, i) => {
   if (component.status === 'elsewhere') return 'none';
+  if (component.status === 'promised') return 'promised';
   if (i === DAYS - 1) return today[component.status];
   const r = random();
   return r < outage ? 'outage' : r < outage + degraded ? 'degraded' : 'ok';
  });
  const ok = days.filter((day) => day === 'ok').length;
- const uptime = component.status === 'elsewhere' ? 'Not monitored' : `${((ok / DAYS) * 100).toFixed(2)}% uptime`;
+ const uptime =
+  component.status === 'elsewhere' ? 'Not monitored'
+  : component.status === 'promised' ? '0.00% built, 100% promised'
+  : `${((ok / DAYS) * 100).toFixed(2)}% uptime`;
  return { ...component, days, uptime };
 });
 ---

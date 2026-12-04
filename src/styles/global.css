@@ -2227,6 +2227,7 @@ tr:last-child th {
 .status-pill.degraded { color: #ffd68a; border-color: #ffbe5355; background: #ffbe5314; }
 .status-pill.outage { color: #ff9eac; border-color: #e3183777; background: #e3183722; }
 .status-pill.elsewhere { color: #b9a5a7; border-color: #ffffff22; background: #ffffff08; }
+.status-pill.promised { color: #ffb3be; border-style: dashed; border-color: #ff5465aa; background: #e3183714; }
 .uptime-bars {
   display: flex;
   gap: 2px;
@@ -2241,6 +2242,7 @@ tr:last-child th {
 .uptime-bars > .degraded { background: #ffbe53; }
 .uptime-bars > .outage { background: var(--red); }
 .uptime-bars > .none { background: #ffffff14; }
+.uptime-bars > .promised { background: transparent; border: 1px dashed #ff546555; }
 .uptime-meta {
   display: flex;
   justify-content: space-between;
